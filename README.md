@@ -275,3 +275,7 @@ cd backend
 cd ..
 npm run build
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, testing requirements, and pull request expectations.
