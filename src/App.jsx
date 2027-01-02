@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity, AlertTriangle, ArrowDownToLine, ArrowRight, Bell, BookOpen, Building2,
-  CalendarCheck, Camera, Check, CheckCircle2, ChevronDown, Clock3, Download,
-  GraduationCap, LayoutDashboard, LogOut, Menu, Plus, Search, ScanFace, Settings,
-  ShieldCheck, UserPlus, Users, X,
+  CalendarCheck, Camera, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, Cpu,
+  Download, Eye, FileText, GraduationCap, LayoutDashboard, LockKeyhole, LogOut, Mail,
+  Menu, Plus, QrCode, Search, ScanFace, Settings, ShieldCheck, UserPlus, Users, X,
 } from "lucide-react";
 import { api } from "./api";
 
@@ -27,7 +27,7 @@ const demoSessions = [
 ];
 
 const navItems = [
-  { id: "dashboard", label: "Overview", icon: LayoutDashboard, roles: ["admin", "faculty", "student"] },
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["admin", "faculty", "student"] },
   { id: "students", label: "Students", icon: Users, roles: ["admin", "faculty"] },
   { id: "faculty", label: "Faculty", icon: GraduationCap, roles: ["admin"] },
   { id: "academics", label: "Departments & subjects", icon: Building2, roles: ["admin"] },
@@ -58,6 +58,137 @@ function dateLabel(value) {
 function Status({ value }) {
   const status = (value || "unknown").toLowerCase();
   return <span className={`status ${status}`}>{status}</span>;
+}
+
+function Landing({ onLogin }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
+  const navItems = [
+    ["Home", "home"], ["About Us", "about"], ["Features", "features"],
+    ["How It Works", "how-it-works"], ["User Roles", "roles"],
+    ["AI Technology", "ai-technology"], ["Attendance Analytics", "analytics"],
+    ["Security & Privacy", "security"], ["FAQ", "faq"], ["Contact Us", "contact"],
+  ];
+  const features = [
+    { icon: ScanFace, title: "AI Face Recognition", text: "Identify enrolled students using face recognition technology.", image: "https://images.openai.com/static-rsc-4/ybsH0aN9IORwmuIUl8LlJv5zGNvOu5d8epjbzgpoOm1kRU8COszCbknFy35bGuea5KRo7pAiQIWh_6jNzWkf27UY6qysutuQa0MglESIUTjHUsJ4p-_lteqjbcsa5n-1i5vAPuJnSYvuHdoAw_PYhlKn1lggvzteH9MqXfOMFwk?purpose=inline" },
+    { icon: Camera, title: "Live Attendance", text: "Monitor attendance sessions and recognition results.", image: "https://images.openai.com/static-rsc-4/PvF2NpZ5R0ap8IOVJmCPQMjoLzsmFlwXJXQMhT-n-iRKNGlMdA0iXEB_ijdR6kRjVwbi7xOiCVhqhvhz7VfZwfrWcXq2bOQ2Bp1TerTIUMtA-HcZMk5jTjkeultDrHNbUf5K6jchVAs8s47489rtF2QrCbNxjMEhT6YeiEkZ8RI?purpose=inline" },
+    { icon: Activity, title: "Smart Analytics", text: "View attendance percentages, trends and statistics.", image: "https://images.openai.com/static-rsc-4/K_B-IritSB8LrMwLo3jX5juoi91ItRovk4ptX7c6KcL4BjZFvhLb2_-ONHbNX2mmX0i-Ab_PirNrCfnopalkRezJaJmmcVlG0F2K1lZbhrEMTJmQ8nMIidCH0zMzJzqQBku46ex6gmCpoR7qodOmzPwgUfzuZNuHu_G4JXUNbBA4RHVnemkedRXwU9v16?purpose=inline" },
+    { icon: LockKeyhole, title: "Secure Data Management", text: "Protect user accounts and attendance information.", image: "https://images.openai.com/static-rsc-4/X_B-IritSB8LrMwLo3jX5juoi91ItRovk4ptX7c6KcL4BjZFvhLb2_-ONHbNX2mmX0i-Ab_PirNrCfnopalkRezJaJmmcVlG0F2K1lZbhrEMTJmQ8nMIidCH0zMzJzqQBku46ex6gmCpoR7qodOmzPwgUfzuZNuHu_G4JXUNbBA4RHVnemkedRXwU9v16?purpose=inline" },
+  ];
+  const faqs = [
+    ["What is SmartAttend AI?", "SmartAttend AI is an intelligent attendance management system that uses AI and face recognition to support attendance recording."],
+    ["Who can use this platform?", "Administrators, faculty members and students can use the platform with their respective permissions."],
+    ["Does the system support webcam attendance?", "Yes. It is designed to support laptop webcams and external USB webcams."],
+    ["Can faculty correct attendance?", "Yes. Faculty can review recognition results and manually correct attendance records."],
+    ["Can students check their attendance?", "Yes. Students can view attendance percentages, subject-wise records and attendance history."],
+  ];
+
+  function navigate(event, id) {
+    event.preventDefault();
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  return (
+    <div className="marketing-page">
+      <header className="marketing-nav">
+        <a className="marketing-brand" href="#home" onClick={(event) => navigate(event, "home")}><span><ScanFace size={21} /></span>SmartAttend <b>AI</b></a>
+        <button className="marketing-menu" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation"><Menu size={21} /></button>
+        <nav className={menuOpen ? "open" : ""} aria-label="Website navigation">
+          {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={(event) => navigate(event, id)}>{label}</a>)}
+          <button type="button" onClick={onLogin}>Login</button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section" id="home">
+          <div className="hero-copy">
+            <div className="hero-badge"><span /> AI-powered attendance platform</div>
+            <h1>Smart Attendance.<br /><em>Smarter Education.</em></h1>
+            <p>An intelligent attendance management platform that simplifies classroom attendance using AI-powered face recognition, real-time monitoring and advanced analytics.</p>
+            <div className="hero-actions">
+              <button className="hero-primary" type="button" onClick={onLogin}>Get Started <ArrowRight size={17} /></button>
+              <a className="hero-secondary" href="#features" onClick={(event) => navigate(event, "features")}>Explore Features</a>
+              <button className="hero-login" type="button" onClick={onLogin}>Login to Dashboard</button>
+            </div>
+          </div>
+          <div className="hero-visual" aria-label="Smart attendance dashboard preview">
+            <div className="visual-glow" />
+            <div className="camera-card">
+              <div className="camera-card-header"><span><i /> LIVE SESSION</span><b>CS-305</b></div>
+              <div className="face-frame"><div className="face-head" /><div className="face-body" /><span className="scan-line" /><span className="corner top-left" /><span className="corner top-right" /><span className="corner bottom-left" /><span className="corner bottom-right" /></div>
+              <div className="recognition-result"><span className="result-avatar">AT</span><div><strong>Ava Thompson</strong><small>98% match</small></div><CheckCircle2 size={18} /></div>
+            </div>
+            <div className="floating-stat"><span><Users size={17} /></span><div><strong>425</strong><small>Present today</small></div></div>
+          </div>
+        </section>
+
+        <section className="marketing-section about-section" id="about">
+          <div className="marketing-kicker">ABOUT SMARTATTEND AI</div>
+          <div className="about-grid">
+            <h2>Attendance that works <em>at the speed of learning.</em></h2>
+            <div><p>SmartAttend AI brings reliable student recognition, instant session tracking and meaningful academic insights into one secure platform.</p><p>Designed for administrators, faculty and students, it reduces manual work while keeping faculty in control of every verified result.</p></div>
+          </div>
+        </section>
+
+        <section className="marketing-section feature-section" id="features">
+          <div className="section-heading"><div><div className="marketing-kicker">CORE FEATURES</div><h2>Everything you need for <em>smart attendance</em></h2></div><p>From face recognition to actionable reports, all essential attendance workflows are available in one platform.</p></div>
+          <div className="feature-grid">
+            {features.map(({ icon: Icon, title, text, image }) => <article className="feature-card" key={title}><div className="feature-image"><img src={image} alt="" /><span><Icon size={20} /></span></div><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+          <div className="capability-list">
+            {["QR-based attendance as an optional alternative", "Manual attendance entry", "Duplicate attendance prevention", "Student profile management", "Faculty and department management", "Subject-wise attendance tracking", "Attendance history", "Low-attendance notifications", "PDF and Excel reports", "Search and filtered records", "Monthly and weekly summaries"].map((item) => <span key={item}><Check size={14} /> {item}</span>)}
+          </div>
+        </section>
+
+        <section className="marketing-section how-section" id="how-it-works">
+          <div className="section-heading centered"><div><div className="marketing-kicker">HOW IT WORKS</div><h2>From classroom to verified record</h2></div></div>
+          <div className="process-grid">
+            {[["01", "Create Session", "Faculty starts a subject-specific attendance session."], ["02", "Capture Frames", "The webcam captures frames for face detection."], ["03", "Recognize Faces", "AI compares embeddings and identifies students."], ["04", "Verify & Save", "Faculty reviews results and saves verified attendance."]].map(([number, title, text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </section>
+
+        <section className="marketing-section roles-section" id="roles">
+          <div className="section-heading"><div><div className="marketing-kicker">USER ROLES</div><h2>Built for every part of the campus</h2></div></div>
+          <div className="role-grid">
+            {[{ icon: ShieldCheck, title: "Administrator", text: "Departments, faculty, academic years, audit logs and system settings.", items: ["Department management", "Faculty management", "Audit logs"] }, { icon: GraduationCap, title: "Faculty", text: "Create sessions, run live recognition and verify attendance changes.", items: ["Create session", "Live camera", "Attendance correction"] }, { icon: Users, title: "Student", text: "Track personal attendance, subject statistics and important alerts.", items: ["Attendance calendar", "Subject statistics", "Low-attendance alerts"] }].map(({ icon: Icon, title, text, items }) => <article key={title}><div className="role-icon"><Icon size={23} /></div><h3>{title}</h3><p>{text}</p><ul>{items.map((item) => <li key={item}><ChevronRight size={14} /> {item}</li>)}</ul></article>)}
+          </div>
+        </section>
+
+        <section className="marketing-section technology-section" id="ai-technology">
+          <div className="technology-copy"><div className="marketing-kicker">AI TECHNOLOGY</div><h2>Intelligent Face Recognition System</h2><p>SmartAttend AI uses computer vision to support automated attendance recording.</p>
+            <ol>{["Register student information.", "Capture and enroll the student's face with consent.", "Start the attendance session.", "Capture camera frames.", "Detect faces using OpenCV and YuNet.", "Generate and compare face embeddings using SFace.", "Display recognition results for faculty verification.", "Save verified attendance records in MongoDB."].map((step, index) => <li key={step}><span>{index + 1}</span>{step}</li>)}</ol>
+            <div className="ai-warning"><Eye size={18} /><p><strong>Faculty review is required.</strong> Face recognition can make mistakes. Manual verification helps correct uncertain results. Basic face matching alone does not prove liveness or prevent every spoofing attempt.</p></div>
+          </div>
+          <div className="technology-visual"><div className="tech-orbit orbit-one" /><div className="tech-orbit orbit-two" /><div className="tech-core"><Cpu size={42} /><span>YuNet + SFace</span></div><span className="tech-tag tag-one">Face detection</span><span className="tech-tag tag-two">Embedding</span><span className="tech-tag tag-three">MongoDB</span></div>
+        </section>
+
+        <section className="marketing-section analytics-section" id="analytics">
+          <div className="section-heading"><div><div className="marketing-kicker">ATTENDANCE ANALYTICS</div><h2>Understand Attendance Performance</h2></div><p>Replace illustrative values with live database data.</p></div>
+          <div className="analytics-grid">
+            {[["500", "Total Students", Users], ["87%", "Average Attendance", Activity], ["425", "Present Today", CheckCircle2], ["75", "Absent Today", AlertTriangle]].map(([value, label, Icon]) => <article key={label}><Icon size={19} /><strong>{value}</strong><span>{label}</span></article>)}
+          </div>
+          <div className="analytics-details"><div><h3>Analytics available</h3>{["Subject-wise attendance", "Monthly attendance trends", "Students below the required attendance threshold", "Weekly attendance summaries"].map((item) => <span key={item}><Check size={14} /> {item}</span>)}</div><div className="trend-chart"><div className="trend-bars">{[68, 76, 72, 84, 79, 91, 87].map((height, index) => <span key={index} style={{ height: `${height}%` }} />)}</div><div className="trend-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div>
+        </section>
+
+        <section className="marketing-section security-section" id="security">
+          <div className="security-card"><div className="security-heading"><span><ShieldCheck size={26} /></span><div><div className="marketing-kicker">SECURITY & PRIVACY</div><h2>Privacy, Security and Reliability</h2></div></div><p>SmartAttend AI is designed with responsible biometric data handling in mind.</p><div className="security-grid">{["Consent-based face enrollment", "Secure login and role-based access", "JWT-based authentication", "Protected API endpoints", "Restricted access to student information", "Secure storage of face embeddings", "Manual verification of uncertain recognition", "Attendance correction and audit history", "Secure environment-variable management"].map((item) => <span key={item}><ShieldCheck size={15} /> {item}</span>)}</div></div>
+        </section>
+
+        <section className="marketing-section faq-section" id="faq">
+          <div className="section-heading centered"><div><div className="marketing-kicker">FAQ</div><h2>Frequently Asked Questions</h2></div></div>
+          <div className="faq-list">{faqs.map(([question, answer], index) => <article className={openFaq === index ? "open" : ""} key={question}><button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)}><span>{question}</span><span className="faq-plus">{openFaq === index ? "−" : "+"}</span></button>{openFaq === index && <p>{answer}</p>}</article>)}</div>
+        </section>
+
+        <section className="marketing-section contact-section" id="contact">
+          <div><div className="marketing-kicker">CONTACT US</div><h2>Get in Touch</h2><p>Have questions about SmartAttend AI? Contact our project team for information and support.</p><div className="contact-details"><span><b>Project</b> SmartAttend AI</span><span><b>Department</b> Computer Science and Engineering</span><span><b>Institution</b> [Your College Name]</span><span><b>Email</b> [Your Project Email]</span><span><b>Support</b> Project Development Team</span></div></div>
+          <div className="contact-card"><Mail size={24} /><h3>Project Support</h3><p>Request a demo or discuss the project with the development team.</p><button type="button" onClick={onLogin}>Open Dashboard <ArrowRight size={16} /></button></div>
+        </section>
+      </main>
+
+      <footer className="marketing-footer"><a className="marketing-brand" href="#home" onClick={(event) => navigate(event, "home")}><span><ScanFace size={21} /></span>SmartAttend <b>AI</b></a><p>Smart Attendance. Smarter Education.</p><button type="button" onClick={onLogin}>Login to Dashboard</button></footer>
+    </div>
+  );
 }
 
 function Login({ onLogin }) {
@@ -93,7 +224,7 @@ function Login({ onLogin }) {
   return (
     <main className="login-page">
       <section className="login-brand">
-        <div className="login-brand-mark"><ScanFace size={28} /></div>
+        <div className="login-brand-mark"><GraduationCap size={28} /></div>
         <h1>SmartAttend <span>AI</span></h1>
         <p>Intelligent attendance. Less paperwork. Better insights.</p>
         <div className="login-proof"><span><ShieldCheck size={16} /> Secure role-based access</span><span><ScanFace size={16} /> YuNet + SFace recognition</span></div>
@@ -631,6 +762,7 @@ function SettingsPage({ user, demo }) {
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const [loginRequested, setLoginRequested] = useState(false);
   const [demo, setDemo] = useState(false);
   const [view, setView] = useState("dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -678,7 +810,9 @@ export default function App() {
     setDemo(false);
   }
 
-  if (!user) return <Login onLogin={login} />;
+  if (!user) return loginRequested
+    ? <Login onLogin={login} />
+    : <Landing onLogin={() => setLoginRequested(true)} />;
   const allowedItems = navItems.filter((item) => item.roles.includes(user.role));
   const [heading, subtitle] = titles[view] || titles.dashboard;
   const goTo = (nextView) => { setView(nextView); setMenuOpen(false); };
